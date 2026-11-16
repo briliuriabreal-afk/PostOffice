@@ -1,0 +1,65 @@
+<Window x:Class="PostOffice.Views.SubscriberHistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{DynamicResource WindowStyle}"
+        Language="ru-RU"
+        Icon="/Assets/Images/icon.png"
+        WindowStartupLocation="CenterOwner"
+        Width="1050"
+        Height="480"
+        MinWidth="900"
+        MinHeight="350"
+        ShowInTaskbar="False">
+    <DockPanel Margin="18">
+        <TextBlock x:Name="TblClient"
+                   DockPanel.Dock="Top"
+                   Margin="0 0 0 6"
+                   TextWrapping="Wrap"
+                   Style="{DynamicResource InputPromptStyle}"/>
+        <TextBlock DockPanel.Dock="Top"
+                   Text="Выберите подписку для повторной выдачи квитанции"
+                   Margin="0 0 0 12"
+                   TextWrapping="Wrap"
+                   Style="{DynamicResource InputPromptStyle}"/>
+        <StackPanel DockPanel.Dock="Bottom"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0 12 0 0">
+            <Button x:Name="BtnIssue"
+                    Content="Выдать квитанцию"
+                    IsDefault="True"
+                    Click="BtnOk_Click">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource PanelButtonStyle}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedItem, ElementName=DgrSubscriptions}"
+                                         Value="{x:Null}">
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+            <Button Content="Закрыть"
+                    IsCancel="True"
+                    Style="{DynamicResource PanelButtonStyle}"/>
+        </StackPanel>
+        <DataGrid x:Name="DgrSubscriptions"
+                  Style="{DynamicResource ResultGridStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Квитанция" Binding="{Binding Id}"
+                                    ElementStyle="{DynamicResource NumberCellStyle}"/>
+                <DataGridTextColumn Header="Индекс" Binding="{Binding PubIndex}"/>
+                <DataGridTextColumn Header="Издание" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="Оформлена" Binding="{Binding IssueDate, StringFormat=dd.MM.yyyy}"/>
+                <DataGridTextColumn Header="Начало" Binding="{Binding DateStart, StringFormat=dd.MM.yyyy}"/>
+                <DataGridTextColumn Header="Окончание" Binding="{Binding DateEnd, StringFormat=dd.MM.yyyy}"/>
+                <DataGridTextColumn Header="Экз." Binding="{Binding Copies, StringFormat=n0}"
+                                    ElementStyle="{DynamicResource NumberCellStyle}"/>
+                <DataGridTextColumn Header="Стоимость, ₽" Binding="{Binding Cost, StringFormat=n2}"
+                                    ElementStyle="{DynamicResource NumberCellStyle}"/>
+                <DataGridTextColumn Header="Состояние" Binding="{Binding Status}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
